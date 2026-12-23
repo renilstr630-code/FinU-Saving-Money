@@ -78,6 +78,8 @@
 
 html {
     font-size: 16px;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -90,6 +92,7 @@ body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
 }
 
 a {
@@ -504,6 +507,11 @@ h1, h2, h3, p {
 .summary-emerald { border-color: var(--emerald-100); }
 .summary-red     { border-color: var(--red-100); }
 .summary-teal    { border-color: var(--teal-100); }
+
+/* Di desktop/tablet, Saldo Saat Ini tampil di kolom ke-3 (kanan); di HP tampil paling atas full-width */
+.summary-saldo-full {
+    order: 3;
+}
 
 .summary-top {
     display: flex;
@@ -1142,6 +1150,13 @@ h1, h2, h3, p {
     35%, 65%       { transform: translateX(5px); }
 }
 
+/* ==========================================================================
+   Mobile Bottom Navigation (Hidden on Desktop, Shown on <= 640px)
+   ========================================================================== */
+.mobile-bottom-nav {
+    display: none;
+}
+
 @media (max-width: 900px) {
     .two-col-grid {
         grid-template-columns: 1fr;
@@ -1149,7 +1164,6 @@ h1, h2, h3, p {
 }
 
 @media (max-width: 720px) {
-    .summary-grid,
     .edu-grid {
         grid-template-columns: 1fr;
     }
@@ -1161,8 +1175,405 @@ h1, h2, h3, p {
     .form-actions {
         flex-direction: column;
     }
+}
 
+@media (max-width: 640px) {
+    body {
+        padding-bottom: calc(96px + env(safe-area-inset-bottom));
+    }
+
+    .container {
+        padding: 0 14px;
+    }
+
+    /* Header ringkas di HP; navigasi pindah ke bottom tab bar */
     .header-inner {
         justify-content: center;
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    .main-nav {
+        display: none;
+    }
+
+    .site-main {
+        padding: 16px 0 24px;
+    }
+
+    .site-main > .container {
+        gap: 16px;
+    }
+
+    .site-footer {
+        padding: 12px 0 8px;
+        font-size: 0.72rem;
+    }
+
+    /* Hero card mobile */
+    .hero-card {
+        padding: 16px;
+        border-radius: var(--radius-lg);
+        gap: 14px;
+    }
+
+    .hero-left {
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    .mascot-box {
+        width: 54px;
+        height: 54px;
+    }
+
+    .page-title {
+        font-size: 1.18rem;
+    }
+
+    .page-subtitle {
+        font-size: 0.82rem;
+    }
+
+    .hero-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+        padding: 11px 10px;
+        font-size: 0.8rem;
+        min-height: 44px;
+    }
+
+    .page-head-row .btn {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    /* Ringkasan Saldo: Saldo full-width di atas, Pemasukan & Pengeluaran berdampingan di bawah */
+    .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .summary-saldo-full {
+        order: 0;
+        grid-column: 1 / -1;
+    }
+
+    .summary-card {
+        padding: 14px 15px;
+        border-radius: 16px;
+    }
+
+    .summary-label {
+        font-size: 0.66rem;
+    }
+
+    .summary-icon {
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        font-size: 0.82rem;
+    }
+
+    .summary-value {
+        margin-top: 8px;
+        font-size: 1.08rem;
+        word-break: break-word;
+    }
+
+    .summary-saldo-full .summary-value {
+        font-size: 1.48rem;
+    }
+
+    .summary-meta {
+        font-size: 0.7rem;
+    }
+
+    /* Grafik SVG mobile */
+    .chart-card {
+        padding: 16px;
+        border-radius: var(--radius-lg);
+    }
+
+    .chart-wrapper {
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .trend-svg {
+        min-width: 440px;
+    }
+
+    /* Filter bar full-width 3 kolom sejajar */
+    .toolbar-row {
+        gap: 10px;
+    }
+
+    .filter-group {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        padding: 4px;
+    }
+
+    .filter-btn {
+        text-align: center;
+        padding: 9px 4px;
+        font-size: 0.75rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* Tabel Daftar Transaksi -> Kartu Mobile (tanpa scroll samping) */
+    .table-card {
+        border-radius: var(--radius-lg);
+    }
+
+    .mobile-trx-table thead {
+        display: none;
+    }
+
+    .mobile-trx-table,
+    .mobile-trx-table tbody {
+        display: block;
+        width: 100%;
+    }
+
+    .mobile-trx-table tbody tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "type date"
+            "desc amount"
+            "desc action";
+        gap: 6px 12px;
+        padding: 14px 15px;
+        border-bottom: 1px solid var(--slate-100);
+        align-items: center;
+    }
+
+    .mobile-trx-table tbody tr:last-child {
+        border-bottom: none;
+    }
+
+    .mobile-trx-table td {
+        display: block;
+        padding: 0;
+        border: none;
+    }
+
+    .mobile-trx-table td.col-type {
+        grid-area: type;
+        justify-self: start;
+    }
+
+    .mobile-trx-table td.col-date {
+        grid-area: date;
+        justify-self: end;
+        font-size: 0.75rem;
+    }
+
+    .mobile-trx-table td.col-desc {
+        grid-area: desc;
+        align-self: start;
+        min-width: 0;
+    }
+
+    .mobile-trx-table td.col-desc .trx-desc {
+        font-size: 0.9rem;
+        line-height: 1.35;
+        margin-bottom: 5px;
+        word-break: break-word;
+    }
+
+    .mobile-trx-table td.col-amount {
+        grid-area: amount;
+        justify-self: end;
+        font-size: 0.94rem;
+    }
+
+    .mobile-trx-table td.col-action {
+        grid-area: action;
+        justify-self: end;
+        margin-top: 2px;
+    }
+
+    .btn-delete {
+        padding: 7px 14px;
+        min-height: 34px;
+        font-size: 0.76rem;
+    }
+
+    /* Tabel Rekap Mingguan & Bulanan -> Kartu 3-metrik Mobile */
+    .mobile-recap-table thead {
+        display: none;
+    }
+
+    .mobile-recap-table,
+    .mobile-recap-table tbody {
+        display: block;
+        width: 100%;
+    }
+
+    .mobile-recap-table tbody tr:not(.is-empty-row) {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px 6px;
+        padding: 14px 15px;
+        border-bottom: 1px solid var(--slate-100);
+    }
+
+    .mobile-recap-table tbody tr:last-child {
+        border-bottom: none;
+    }
+
+    .mobile-recap-table tbody tr.is-empty-row,
+    .mobile-recap-table tbody tr.is-empty-row td {
+        display: block;
+        width: 100%;
+    }
+
+    .mobile-recap-table tbody tr:not(.is-empty-row) td {
+        display: block;
+        padding: 0;
+        border: none;
+        text-align: left;
+    }
+
+    .mobile-recap-table td.recap-period {
+        grid-column: 1 / -1;
+        font-size: 0.88rem;
+        padding-bottom: 6px;
+        border-bottom: 1px dashed var(--slate-200);
+    }
+
+    .mobile-recap-table td.recap-metric {
+        font-size: 0.78rem;
+        white-space: normal;
+        word-break: break-word;
+    }
+
+    .mobile-recap-table td.recap-metric::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.64rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-light);
+        margin-bottom: 2px;
+    }
+
+    .pad-card {
+        padding: 18px 16px;
+        border-radius: var(--radius-lg);
+    }
+
+    .alloc-row {
+        flex-wrap: wrap;
+        font-size: 0.84rem;
+    }
+
+    /* Form ramah sentuhan & anti auto-zoom iOS Safari (font >= 16px) */
+    .form-card {
+        padding: 20px 16px;
+        border-radius: var(--radius-lg);
+    }
+
+    .form-control {
+        font-size: 16px;
+        min-height: 48px;
+        padding: 12px 14px;
+    }
+
+    .radio-card-box {
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .btn {
+        min-height: 46px;
+    }
+
+    /* Navigasi Bawah Khusus HP */
+    .mobile-bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        align-items: end;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 50;
+        background-color: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid var(--emerald-100);
+        box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.06);
+        padding: 6px 12px calc(8px + env(safe-area-inset-bottom));
+    }
+
+    .mobile-nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        padding: 4px 6px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        border-radius: 12px;
+        transition: color 0.15s ease;
+    }
+
+    .mobile-nav-item.is-active {
+        color: var(--emerald-600);
+    }
+
+    .mobile-nav-icon {
+        width: 22px;
+        height: 22px;
+    }
+
+    .mobile-nav-cta {
+        position: relative;
+        margin-top: -18px;
+    }
+
+    .mobile-nav-fab {
+        width: 46px;
+        height: 46px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, var(--emerald-500), var(--emerald-600));
+        color: #FFFFFF;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 6px 16px rgba(5, 150, 105, 0.35);
+        border: 3px solid #FFFFFF;
+    }
+
+    .mobile-nav-fab svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .mobile-nav-cta.is-active .mobile-nav-fab {
+        background: linear-gradient(135deg, var(--emerald-600), var(--teal-700));
+    }
+}
+
+@media (max-width: 350px) {
+    .summary-grid,
+    .hero-actions {
+        grid-template-columns: 1fr;
     }
 }

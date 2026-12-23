@@ -78,25 +78,7 @@ require_once __DIR__ . '/includes/header.php';
 
 <!-- 3 Kartu Ringkasan Saldo -->
 <section class="summary-grid" aria-label="Ringkasan Saldo">
-    <article class="card summary-card summary-emerald">
-        <div class="summary-top">
-            <span class="summary-label">Total Pemasukan</span>
-            <span class="summary-icon icon-emerald" aria-hidden="true">↗</span>
-        </div>
-        <p class="summary-value text-emerald tabular-nums"><?= e(formatRupiah($ringkasan['total_masuk'])) ?></p>
-        <p class="summary-meta"><?= e((string) $jumlahMasuk) ?> transaksi masuk tercatat</p>
-    </article>
-
-    <article class="card summary-card summary-red">
-        <div class="summary-top">
-            <span class="summary-label">Total Pengeluaran</span>
-            <span class="summary-icon icon-red" aria-hidden="true">↘</span>
-        </div>
-        <p class="summary-value text-red tabular-nums"><?= e(formatRupiah($ringkasan['total_keluar'])) ?></p>
-        <p class="summary-meta"><?= e((string) $jumlahKeluar) ?> transaksi keluar tercatat</p>
-    </article>
-
-    <article class="card summary-card summary-teal">
+    <article class="card summary-card summary-teal summary-saldo-full">
         <div class="summary-top">
             <span class="summary-label">Saldo Saat Ini</span>
             <span class="summary-icon icon-teal" aria-hidden="true">Rp</span>
@@ -105,6 +87,24 @@ require_once __DIR__ . '/includes/header.php';
             <?= e(formatRupiah($ringkasan['saldo'])) ?>
         </p>
         <p class="summary-meta">Sisa dana bersih pada sesi aktif</p>
+    </article>
+
+    <article class="card summary-card summary-emerald">
+        <div class="summary-top">
+            <span class="summary-label">Total Pemasukan</span>
+            <span class="summary-icon icon-emerald" aria-hidden="true">↗</span>
+        </div>
+        <p class="summary-value text-emerald tabular-nums"><?= e(formatRupiah($ringkasan['total_masuk'])) ?></p>
+        <p class="summary-meta"><?= e((string) $jumlahMasuk) ?> transaksi masuk</p>
+    </article>
+
+    <article class="card summary-card summary-red">
+        <div class="summary-top">
+            <span class="summary-label">Total Pengeluaran</span>
+            <span class="summary-icon icon-red" aria-hidden="true">↘</span>
+        </div>
+        <p class="summary-value text-red tabular-nums"><?= e(formatRupiah($ringkasan['total_keluar'])) ?></p>
+        <p class="summary-meta"><?= e((string) $jumlahKeluar) ?> transaksi keluar</p>
     </article>
 </section>
 
@@ -243,7 +243,7 @@ require_once __DIR__ . '/includes/header.php';
             </div>
         <?php else: ?>
             <div class="table-responsive">
-                <table class="data-table">
+                <table class="data-table mobile-trx-table">
                     <thead>
                         <tr>
                             <th>Tanggal</th>
@@ -262,26 +262,26 @@ require_once __DIR__ . '/includes/header.php';
                             $amtClass  = $isMasuk ? 'text-emerald' : 'text-red';
                             ?>
                             <tr>
-                                <td class="nowrap text-muted tabular-nums">
+                                <td class="col-date nowrap text-muted tabular-nums">
                                     <?= e(formatTanggalIndo((string) ($trx['tanggal'] ?? ''))) ?>
                                 </td>
-                                <td class="nowrap">
+                                <td class="col-type nowrap">
                                     <?php if ($isMasuk): ?>
                                         <span class="type-pill type-masuk">↗ Masuk</span>
                                     <?php else: ?>
                                         <span class="type-pill type-keluar">↘ Keluar</span>
                                     <?php endif; ?>
                                 </td>
-                                <td>
+                                <td class="col-desc">
                                     <div class="trx-desc"><?= e((string) ($trx['keterangan'] ?? '')) ?></div>
                                     <span class="cat-badge <?= e($katStyle['badge']) ?>">
                                         <?= e((string) ($trx['kategori'] ?? 'Lainnya')) ?>
                                     </span>
                                 </td>
-                                <td class="text-right nowrap fw-extrabold tabular-nums <?= $amtClass ?>">
+                                <td class="col-amount text-right nowrap fw-extrabold tabular-nums <?= $amtClass ?>">
                                     <?= e($prefix . formatRupiah((float) ($trx['nominal'] ?? 0))) ?>
                                 </td>
-                                <td class="text-right nowrap">
+                                <td class="col-action text-right nowrap">
                                     <form method="POST" action="hapus.php" class="inline-form" onsubmit="return confirm('Hapus transaksi ini dari sesi?');">
                                         <input type="hidden" name="id" value="<?= e((string) ($trx['id'] ?? '')) ?>">
                                         <input type="hidden" name="filter" value="<?= e($filter) ?>">

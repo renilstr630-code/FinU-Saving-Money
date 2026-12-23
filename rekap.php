@@ -46,25 +46,7 @@ require_once __DIR__ . '/includes/header.php';
 
 <!-- Ringkasan Singkat -->
 <section class="summary-grid" aria-label="Ringkasan Total Periode">
-    <article class="card summary-card summary-emerald">
-        <div class="summary-top">
-            <span class="summary-label">Total Pemasukan</span>
-            <span class="summary-icon icon-emerald" aria-hidden="true">↗</span>
-        </div>
-        <p class="summary-value text-emerald tabular-nums"><?= e(formatRupiah($ringkasan['total_masuk'])) ?></p>
-        <p class="summary-meta">Dasar perhitungan panduan alokasi</p>
-    </article>
-
-    <article class="card summary-card summary-red">
-        <div class="summary-top">
-            <span class="summary-label">Total Pengeluaran</span>
-            <span class="summary-icon icon-red" aria-hidden="true">↘</span>
-        </div>
-        <p class="summary-value text-red tabular-nums"><?= e(formatRupiah($ringkasan['total_keluar'])) ?></p>
-        <p class="summary-meta">Tersebar di <?= e((string) count($pengeluaranKategori['items'])) ?> kategori</p>
-    </article>
-
-    <article class="card summary-card summary-teal">
+    <article class="card summary-card summary-teal summary-saldo-full">
         <div class="summary-top">
             <span class="summary-label">Saldo Bersih</span>
             <span class="summary-icon icon-teal" aria-hidden="true">Rp</span>
@@ -73,6 +55,24 @@ require_once __DIR__ . '/includes/header.php';
             <?= e(formatRupiah($ringkasan['saldo'])) ?>
         </p>
         <p class="summary-meta">Total <?= e((string) $ringkasan['jumlah']) ?> transaksi tercatat</p>
+    </article>
+
+    <article class="card summary-card summary-emerald">
+        <div class="summary-top">
+            <span class="summary-label">Total Pemasukan</span>
+            <span class="summary-icon icon-emerald" aria-hidden="true">↗</span>
+        </div>
+        <p class="summary-value text-emerald tabular-nums"><?= e(formatRupiah($ringkasan['total_masuk'])) ?></p>
+        <p class="summary-meta">Dasar perhitungan alokasi</p>
+    </article>
+
+    <article class="card summary-card summary-red">
+        <div class="summary-top">
+            <span class="summary-label">Total Pengeluaran</span>
+            <span class="summary-icon icon-red" aria-hidden="true">↘</span>
+        </div>
+        <p class="summary-value text-red tabular-nums"><?= e(formatRupiah($ringkasan['total_keluar'])) ?></p>
+        <p class="summary-meta"><?= e((string) count($pengeluaranKategori['items'])) ?> kategori pengeluaran</p>
     </article>
 </section>
 
@@ -85,7 +85,7 @@ require_once __DIR__ . '/includes/header.php';
             <span class="bar-meta">Per Minggu Kalender</span>
         </div>
         <div class="table-responsive">
-            <table class="data-table compact-table">
+            <table class="data-table compact-table mobile-recap-table">
                 <thead>
                     <tr>
                         <th>Periode</th>
@@ -96,16 +96,16 @@ require_once __DIR__ . '/includes/header.php';
                 </thead>
                 <tbody>
                     <?php if (count($rekapMingguan) === 0): ?>
-                        <tr>
+                        <tr class="is-empty-row">
                             <td colspan="4" class="empty-cell">Belum ada data rekap mingguan.</td>
                         </tr>
                     <?php else: ?>
                         <?php foreach ($rekapMingguan as $row): ?>
                             <tr>
-                                <td class="fw-bold nowrap"><?= e($row['label']) ?></td>
-                                <td class="text-right text-emerald fw-semibold tabular-nums nowrap"><?= e(formatRupiah($row['masuk'])) ?></td>
-                                <td class="text-right text-red fw-semibold tabular-nums nowrap"><?= e(formatRupiah($row['keluar'])) ?></td>
-                                <td class="text-right fw-extrabold tabular-nums nowrap <?= $row['bersih'] >= 0 ? 'text-teal' : 'text-red' ?>">
+                                <td class="recap-period fw-bold nowrap"><?= e($row['label']) ?></td>
+                                <td class="recap-metric text-right text-emerald fw-semibold tabular-nums nowrap" data-label="Masuk"><?= e(formatRupiah($row['masuk'])) ?></td>
+                                <td class="recap-metric text-right text-red fw-semibold tabular-nums nowrap" data-label="Keluar"><?= e(formatRupiah($row['keluar'])) ?></td>
+                                <td class="recap-metric text-right fw-extrabold tabular-nums nowrap <?= $row['bersih'] >= 0 ? 'text-teal' : 'text-red' ?>" data-label="Bersih">
                                     <?= e(formatRupiah($row['bersih'])) ?>
                                 </td>
                             </tr>
@@ -123,7 +123,7 @@ require_once __DIR__ . '/includes/header.php';
             <span class="bar-meta">Per Bulan</span>
         </div>
         <div class="table-responsive">
-            <table class="data-table compact-table">
+            <table class="data-table compact-table mobile-recap-table">
                 <thead>
                     <tr>
                         <th>Bulan</th>
@@ -134,16 +134,16 @@ require_once __DIR__ . '/includes/header.php';
                 </thead>
                 <tbody>
                     <?php if (count($rekapBulanan) === 0): ?>
-                        <tr>
+                        <tr class="is-empty-row">
                             <td colspan="4" class="empty-cell">Belum ada data rekap bulanan.</td>
                         </tr>
                     <?php else: ?>
                         <?php foreach ($rekapBulanan as $row): ?>
                             <tr>
-                                <td class="fw-bold nowrap"><?= e($row['label']) ?></td>
-                                <td class="text-right text-emerald fw-semibold tabular-nums nowrap"><?= e(formatRupiah($row['masuk'])) ?></td>
-                                <td class="text-right text-red fw-semibold tabular-nums nowrap"><?= e(formatRupiah($row['keluar'])) ?></td>
-                                <td class="text-right fw-extrabold tabular-nums nowrap <?= $row['bersih'] >= 0 ? 'text-teal' : 'text-red' ?>">
+                                <td class="recap-period fw-bold nowrap"><?= e($row['label']) ?></td>
+                                <td class="recap-metric text-right text-emerald fw-semibold tabular-nums nowrap" data-label="Masuk"><?= e(formatRupiah($row['masuk'])) ?></td>
+                                <td class="recap-metric text-right text-red fw-semibold tabular-nums nowrap" data-label="Keluar"><?= e(formatRupiah($row['keluar'])) ?></td>
+                                <td class="recap-metric text-right fw-extrabold tabular-nums nowrap <?= $row['bersih'] >= 0 ? 'text-teal' : 'text-red' ?>" data-label="Bersih">
                                     <?= e(formatRupiah($row['bersih'])) ?>
                                 </td>
                             </tr>
