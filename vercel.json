@@ -5,11 +5,13 @@
       "runtime": "vercel-php@0.7.4"
     }
   },
-  "rewrites": [
-    { "source": "/", "destination": "/api/index.php" },
-    { "source": "/index.php", "destination": "/api/index.php" },
-    { "source": "/tambah.php", "destination": "/api/tambah.php" },
-    { "source": "/rekap.php", "destination": "/api/rekap.php" },
-    { "source": "/hapus.php", "destination": "/api/hapus.php" }
+  "routes": [
+    { "src": "^/assets/(.*)$", "dest": "/assets/$1" },
+    { "src": "^/tambah\\.php$", "dest": "/api/tambah.php" },
+    { "src": "^/rekap\\.php$", "dest": "/api/rekap.php" },
+    { "src": "^/hapus\\.php$", "dest": "/api/hapus.php" },
+    { "src": "^/index\\.php$", "dest": "/api/index.php" },
+    { "src": "^/includes/.*$", "status": 403 },
+    { "src": "^/$", "dest": "/api/index.php" }
   ]
 }
